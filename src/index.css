@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  @apply bg-gray-900 text-gray-300;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-glass {
+    @apply bg-white/5 backdrop-blur-lg rounded-2xl border border-white/10;
+}
+
+.input-glass {
+    @apply w-full bg-black/20 backdrop-blur-lg rounded-xl border border-white/10 px-4 py-3 text-white transition-all duration-200;
+}
+
+.input-glass::placeholder {
+    @apply text-gray-400;
+}
+
+.input-glass:focus {
+    @apply outline-none ring-2 ring-purple-500 border-transparent;
+}
+
+.btn-primary {
+    @apply bg-purple-600 text-white font-bold rounded-xl hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-purple-500 transition-all duration-300;
+}
