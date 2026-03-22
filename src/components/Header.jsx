@@ -24,6 +24,9 @@ const Header = observer(() => {
                 <nav className="hidden md:flex items-center space-x-8">
                     <Link to="/home" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Inicio</Link>
                     <Link to="/games" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Explorar</Link>
+                    <Link to="/events" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Eventos</Link>
+                    <Link to="/publishers" className="text-sm font-medium text-gray-300 hover:text-white transition-colors">Publishers</Link>
+                    <Link to="/favorites" className="text-sm font-medium text-red-400 hover:text-red-300 transition-colors">Favoritos</Link>
                     {gameStore.user ? (
                         <span className="text-sm font-medium text-green-400">Hola, {gameStore.user.name}</span>
                     ) : (

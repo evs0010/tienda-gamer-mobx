@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { observer } from 'mobx-react-lite';
 import Header from '../components/Header';
@@ -9,9 +9,10 @@ import { buscarJuegos, obtenerJuegosPopulares } from '../services/api';
 const Games = observer(() => {
     const [parametrosBusqueda] = useSearchParams();
     const busqueda = parametrosBusqueda.get('search');
+    const [pagina, setPagina] = useState(1);
 
     useEffect(() => {
-        gameStore.setPagina(1);
+        setPagina(1);
     }, [busqueda]);
 
     useEffect(() => {
@@ -20,8 +21,8 @@ const Games = observer(() => {
 
             try {
                 const datos = busqueda
-                    ? await buscarJuegos(busqueda, gameStore.pagina)
-                    : await obtenerJuegosPopulares(gameStore.pagina);
+                    ? await buscarJuegos(busqueda, pagina)
+                    : await obtenerJuegosPopulares(pagina);
 
                 if (datos && datos.results) {
                     gameStore.setGames(datos.results);
@@ -37,7 +38,7 @@ const Games = observer(() => {
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
         obtenerJuegos();
-    }, [busqueda, gameStore.pagina]);
+    }, [busqueda, pagina]);
 
     return (
         <>
@@ -68,9 +69,9 @@ const Games = observer(() => {
 
                         <div className="flex justify-center items-center gap-4">
                             <button
-                                onClick={() => gameStore.setPagina(Math.max(gameStore.pagina - 1, 1))}
-                                disabled={gameStore.pagina === 1}
-                                className={`px-6 py-2 rounded-full font-bold transition-all ${gameStore.pagina === 1
+                                onClick={() => setPagina(Math.max(pagina - 1, 1))}
+                                disabled={pagina === 1}
+                                className={`px-6 py-2 rounded-full font-bold transition-all ${pagina === 1
                                     ? 'bg-white/5 text-gray-500 cursor-not-allowed'
                                     : 'bg-white/10 text-white hover:bg-white/20 hover:scale-105'
                                     }`}
@@ -78,10 +79,10 @@ const Games = observer(() => {
                                 ← Anterior
                             </button>
 
-                            <span className="text-gray-400 font-medium">Página {gameStore.pagina}</span>
+                            <span className="text-gray-400 font-medium">Página {pagina}</span>
 
                             <button
-                                onClick={() => gameStore.setPagina(gameStore.pagina + 1)}
+                                onClick={() => setPagina(pagina + 1)}
                                 className="px-6 py-2 rounded-full font-bold bg-white/10 text-white hover:bg-white/20 hover:scale-105 transition-all"
                             >
                                 Siguiente → 
